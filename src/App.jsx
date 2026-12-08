@@ -78,31 +78,37 @@ function Hero() {
           alt={idx === i ? `${f.brand} ${f.model}` : ''}
           aria-hidden={idx !== i}
           fetchPriority={idx === 0 ? 'high' : 'auto'}
-          className={`absolute inset-0 h-full w-full object-cover object-[65%_center] transition-[opacity,transform] duration-[1200ms] ease-out ${idx === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`}
+          className={`absolute inset-y-0 right-0 left-0 h-full w-full object-cover lg:left-[32%] lg:w-[68%] transition-[opacity,transform] duration-[1200ms] ease-out ${idx === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black from-30% via-black/50 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
+      <div className="absolute inset-0 bg-black/55 lg:hidden" />
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-6 pb-10 pt-32">
-        <div key={w.id} className="copy-in max-w-xl">
-          <p className="font-display text-2xl italic text-gold">{w.brand}</p>
-          <h1 className="mt-2 font-display text-5xl font-light leading-[0.95] text-white sm:text-7xl xl:text-8xl">{w.model}</h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">{w.description}</p>
-          <dl className="mt-8 grid max-w-md grid-cols-2 gap-x-8 gap-y-4 border-t border-gold/25 pt-6">
-            {w.specs.map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-xs text-smoke">{k}</dt>
-                <dd className="mt-0.5 text-sm text-white/90">{v}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="copy-in max-w-xl">
+          <p className="font-display text-2xl italic text-gold">Relógios importados em Fortaleza</p>
+          <h1 className="mt-3 font-display text-5xl font-light leading-[0.98] text-white sm:text-6xl xl:text-7xl">
+            O relógio que você admira, no seu pulso.
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
+            Omega, Cartier, Rolex e Bvlgari com procedência conferida e fotos da peça real antes de fechar. Atendimento direto no WhatsApp, aqui em Fortaleza, e envio segurado para todo o Brasil.
+          </p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
-            <a href={waWatch(w)} target="_blank" rel="noreferrer" className="btn-gold inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 font-medium">
-              <WhatsIcon /> Consultar este modelo
+            <a href={waLink('Olá, RN Luxury! Quero ajuda para escolher um relógio.')} target="_blank" rel="noreferrer" className="btn-gold inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 font-medium">
+              <WhatsIcon /> Falar com a RN Luxury
             </a>
             <a href="#colecao" className="text-sm text-gold-light underline decoration-gold/40 underline-offset-8 hover:decoration-gold-light">
-              Ver a coleção completa
+              Ver a coleção
+            </a>
+          </div>
+
+          <div key={w.id} className="copy-in mt-14 flex max-w-md items-center justify-between gap-6 border-t border-gold/25 pt-5">
+            <p className="text-sm text-white/60">
+              Na foto: <span className="text-white">{w.brand} {w.model}</span>
+            </p>
+            <a href={waWatch(w)} target="_blank" rel="noreferrer" className="shrink-0 text-sm text-gold-light hover:text-white">
+              Consultar este modelo
             </a>
           </div>
         </div>
@@ -264,7 +270,7 @@ function Footer() {
   return (
     <footer className="border-t border-gold/15 py-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 text-xs text-white/40 md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} RN Luxury. Relógios importados.</p>
+        <p>© {new Date().getFullYear()} RN Luxury. Relógios importados em Fortaleza, CE.</p>
         <p className="max-w-xl">
           Omega, Cartier, Rolex e Bvlgari são marcas de seus respectivos proprietários. A RN Luxury é uma revendedora independente, sem vínculo com os fabricantes.
         </p>
