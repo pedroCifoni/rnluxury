@@ -27,7 +27,7 @@ function Header() {
   }, [])
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${scrolled || open ? 'bg-black/90 backdrop-blur border-b border-gold/15' : 'bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${open ? 'bg-black border-b border-gold/15' : scrolled ? 'bg-black/90 backdrop-blur border-b border-gold/15' : 'bg-transparent'}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <a href="#inicio" className="flex items-center gap-3" aria-label="RN Luxury, início">
           <img src="/logo.jpg" alt="" className="h-12 w-12 rounded-full" />
@@ -70,40 +70,43 @@ function Hero() {
   const w = featured[i]
 
   return (
-    <section id="inicio" className="relative flex min-h-[100svh] flex-col overflow-hidden">
-      {featured.map((f, idx) => (
-        <img
-          key={f.id}
-          src={f.hero}
-          alt={idx === i ? `${f.brand} ${f.model}` : ''}
-          aria-hidden={idx !== i}
-          fetchPriority={idx === 0 ? 'high' : 'auto'}
-          className={`absolute inset-y-0 right-0 left-0 h-full w-full object-cover lg:left-[32%] lg:w-[68%] transition-[opacity,transform] duration-[1200ms] ease-out ${idx === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`}
-        />
-      ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-black from-30% via-black/50 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
-      <div className="absolute inset-0 bg-black/55 lg:hidden" />
+    <section id="inicio" className="relative flex flex-col overflow-hidden pt-20 lg:min-h-[100svh] lg:pt-0">
+      {/* foto: bloco no topo no celular, fundo à direita no desktop */}
+      <div className="relative order-1 aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+        {featured.map((f, idx) => (
+          <img
+            key={f.id}
+            src={f.hero}
+            alt={idx === i ? `${f.brand} ${f.model}` : ''}
+            aria-hidden={idx !== i}
+            fetchPriority={idx === 0 ? 'high' : 'auto'}
+            className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1200ms] ease-out lg:left-[32%] lg:w-[68%] ${idx === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30 lg:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-black from-30% via-black/50 to-transparent lg:block" />
+        <div className="absolute inset-0 hidden bg-gradient-to-t from-black via-transparent to-black/50 lg:block" />
+      </div>
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-6 pb-10 pt-32">
+      <div className="relative order-3 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 pb-14 pt-8 lg:order-2 lg:pb-10 lg:pt-32">
         <div className="copy-in max-w-xl">
-          <p className="font-display text-2xl italic text-gold">Relógios importados em Fortaleza</p>
-          <h1 className="mt-3 font-display text-5xl font-light leading-[0.98] text-white sm:text-6xl xl:text-7xl">
+          <p className="font-display text-xl italic text-gold sm:text-2xl">Relógios importados em Fortaleza</p>
+          <h1 className="mt-3 font-display text-[2.6rem] font-light leading-[1.02] text-white sm:text-6xl xl:text-7xl">
             O relógio que você admira, no seu pulso.
           </h1>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/75 sm:mt-6 sm:text-lg">
             Omega, Cartier, Rolex e Bvlgari com procedência conferida e fotos da peça real antes de fechar. Atendimento direto no WhatsApp, aqui em Fortaleza, e envio segurado para todo o Brasil.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <a href={waLink('Olá, RN Luxury! Quero ajuda para escolher um relógio.')} target="_blank" rel="noreferrer" className="btn-gold inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 font-medium">
+          <div className="mt-8 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
+            <a href={waLink('Olá, RN Luxury! Quero ajuda para escolher um relógio.')} target="_blank" rel="noreferrer" className="btn-gold inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-4 font-medium sm:py-3.5">
               <WhatsIcon /> Falar com a RN Luxury
             </a>
-            <a href="#colecao" className="text-sm text-gold-light underline decoration-gold/40 underline-offset-8 hover:decoration-gold-light">
+            <a href="#colecao" className="self-center text-sm text-gold-light underline decoration-gold/40 underline-offset-8 hover:decoration-gold-light sm:self-auto">
               Ver a coleção
             </a>
           </div>
 
-          <div key={w.id} className="copy-in mt-14 flex max-w-md items-center justify-between gap-6 border-t border-gold/25 pt-5">
+          <div key={w.id} className="copy-in mt-14 hidden max-w-md items-center justify-between gap-6 border-t border-gold/25 pt-5 lg:flex">
             <p className="text-sm text-white/60">
               Na foto: <span className="text-white">{w.brand} {w.model}</span>
             </p>
@@ -114,8 +117,8 @@ function Hero() {
         </div>
       </div>
 
-      <div className="relative border-t border-gold/20 bg-black/40 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 px-6" role="tablist" aria-label="Destaques">
+      <div className="relative order-2 border-b border-gold/20 lg:order-3 lg:border-b-0 lg:border-t lg:bg-black/40 lg:backdrop-blur-sm">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-2 px-6 lg:gap-0" role="tablist" aria-label="Destaques">
           {featured.map((f, idx) => {
             const active = idx === i
             return (
@@ -124,17 +127,22 @@ function Hero() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setI(idx)}
-                className={`relative flex items-center gap-4 py-5 text-left transition-colors sm:py-6 ${active ? 'text-white' : 'text-white/45 hover:text-white/80'}`}
+                className={`relative flex min-h-11 flex-col items-center gap-2 py-4 text-center transition-colors sm:flex-row sm:gap-4 sm:text-left lg:py-6 ${active ? 'text-white' : 'text-white/45 hover:text-white/80'}`}
               >
-                <span className={`absolute inset-x-0 top-0 h-px transition-colors duration-500 ${active ? 'bg-gold-light' : 'bg-transparent'}`} />
-                <img src={f.img} alt="" className={`hidden h-14 w-14 shrink-0 rounded-full object-cover sm:block ${active ? 'ring-1 ring-gold-light' : 'opacity-60'}`} />
+                <span className={`absolute inset-x-0 bottom-0 h-px transition-colors duration-500 lg:bottom-auto lg:top-0 ${active ? 'bg-gold-light' : 'bg-transparent'}`} />
+                <img src={f.img} alt="" className={`h-11 w-11 shrink-0 rounded-full object-cover sm:h-14 sm:w-14 ${active ? 'ring-1 ring-gold-light' : 'opacity-60'}`} />
                 <span>
-                  <span className={`block font-display text-lg italic ${active ? 'text-gold' : ''}`}>{f.brand}</span>
-                  <span className="block text-xs sm:text-sm">{f.model}</span>
+                  <span className={`block font-display text-base italic sm:text-lg ${active ? 'text-gold' : ''}`}>{f.brand}</span>
+                  <span className="block text-[11px] leading-tight sm:text-sm">{f.model}</span>
                 </span>
               </button>
             )
           })}
+        </div>
+        <div className="flex justify-center px-6 pb-4 lg:hidden">
+          <a key={w.id} href={waWatch(w)} target="_blank" rel="noreferrer" className="copy-in text-sm text-gold-light">
+            Consultar o {w.model} no WhatsApp
+          </a>
         </div>
       </div>
     </section>
@@ -143,7 +151,7 @@ function Hero() {
 
 function Brands({ onPick }) {
   return (
-    <section id="marcas" className="border-t border-gold/15 py-24 sm:py-32">
+    <section id="marcas" className="border-t border-gold/15 py-16 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
           <h2 className="font-display text-4xl font-light text-white sm:text-5xl">Quatro casas, uma curadoria</h2>
@@ -151,13 +159,13 @@ function Brands({ onPick }) {
             Trabalhamos só com as marcas que conhecemos de perto. Cada peça passa por conferência de procedência antes de chegar até você.
           </p>
         </div>
-        <ul className="mt-16 border-t border-gold/20">
+        <ul className="mt-10 border-t border-gold/20 sm:mt-16">
           {brands.map((b) => {
             const count = watches.filter((w) => w.brand === b.name).length
             return (
               <li key={b.name} className="border-b border-gold/20">
-                <button onClick={() => onPick(b.name)} className="group grid w-full items-baseline gap-2 py-8 text-left sm:grid-cols-[1.2fr_1fr_auto] sm:gap-8">
-                  <span className="font-display text-6xl font-light text-white/90 transition-colors duration-300 group-hover:text-gold-light sm:text-7xl lg:text-8xl">
+                <button onClick={() => onPick(b.name)} className="group grid w-full items-baseline gap-2 py-6 text-left sm:py-8 sm:grid-cols-[1.2fr_1fr_auto] sm:gap-8">
+                  <span className="font-display text-5xl font-light text-white/90 transition-colors duration-300 group-hover:text-gold-light sm:text-7xl lg:text-8xl">
                     {b.name}
                   </span>
                   <span className="max-w-sm">
@@ -182,20 +190,20 @@ function Collection({ filter, setFilter }) {
   const list = filter === 'Todas' ? watches : watches.filter((w) => w.brand === filter)
 
   return (
-    <section id="colecao" className="scroll-mt-20 border-t border-gold/15 py-24 sm:py-32">
+    <section id="colecao" className="scroll-mt-20 border-t border-gold/15 py-16 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end md:gap-8">
           <div>
             <h2 className="font-display text-4xl font-light text-white sm:text-5xl">A coleção</h2>
             <p className="mt-3 max-w-md text-white/60">Preços sob consulta. Fale com a gente para saber a disponibilidade e ver fotos reais da peça.</p>
           </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por marca">
+          <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filtrar por marca">
             {tabs.map((t) => (
               <button
                 key={t}
                 onClick={() => setFilter(t)}
                 aria-pressed={filter === t}
-                className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${filter === t ? 'border-gold bg-gold text-black' : 'border-white/15 text-white/70 hover:border-gold/60 hover:text-white'}`}
+                className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors ${filter === t ? 'border-gold bg-gold text-black' : 'border-white/15 text-white/70 hover:border-gold/60 hover:text-white'}`}
               >
                 {t}
               </button>
@@ -203,23 +211,23 @@ function Collection({ filter, setFilter }) {
           </div>
         </div>
 
-        <div className="mt-14 grid border-l border-t border-gold/15 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 border-l border-t border-gold/15 sm:mt-14 lg:grid-cols-3">
           {list.map((w) => (
-            <article key={w.id} className="flex flex-col border-b border-r border-gold/15 p-6 sm:p-8">
+            <article key={w.id} className="flex flex-col border-b border-r border-gold/15 p-3 sm:p-8">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-900">
                 <img src={w.img} alt={`${w.brand} ${w.model}`} loading="lazy" className="h-full w-full object-cover" />
-                {w.credit && <span className="absolute bottom-2 right-2 bg-black/60 px-2 py-0.5 text-[10px] text-white/70">{w.credit}</span>}
+                {w.credit && <span className="absolute bottom-1 right-1 hidden bg-black/60 px-2 py-0.5 text-[10px] text-white/70 sm:block">{w.credit}</span>}
               </div>
-              <p className="mt-6 font-display text-lg italic text-gold">{w.brand}</p>
-              <h3 className="font-display text-3xl font-light text-white">{w.model}</h3>
-              <p className="mt-1 text-sm text-white/50">{w.short}</p>
-              <a href={waWatch(w)} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 self-start text-sm text-gold-light hover:text-white">
-                <WhatsIcon className="h-4 w-4" /> Consultar no WhatsApp
+              <p className="mt-3 font-display text-base italic text-gold sm:mt-6 sm:text-lg">{w.brand}</p>
+              <h3 className="font-display text-xl font-light leading-tight text-white sm:text-3xl">{w.model}</h3>
+              <p className="mt-1 text-xs text-white/50 sm:text-sm">{w.short}</p>
+              <a href={waWatch(w)} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-2 self-start pt-4 text-sm text-gold-light hover:text-white sm:pt-6">
+                <WhatsIcon className="h-4 w-4" /> Consultar<span className="hidden sm:inline"> no WhatsApp</span>
               </a>
             </article>
           ))}
         </div>
-        <p className="mt-6 text-xs text-white/35">Fotos ilustrativas dos modelos. Versões, cores e disponibilidade variam conforme o estoque.</p>
+        <p className="mt-6 text-xs text-white/35">Fotos ilustrativas dos modelos. Versões, cores e disponibilidade variam conforme o estoque. Foto Bvlgari: Antonio Barella, CC BY-SA 4.0, via Wikimedia Commons.</p>
       </div>
     </section>
   )
@@ -233,10 +241,10 @@ const steps = [
 
 function HowToBuy() {
   return (
-    <section id="como-comprar" className="scroll-mt-20 bg-paper py-24 text-black sm:py-32">
+    <section id="como-comprar" className="scroll-mt-20 bg-paper py-16 text-black sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <h2 className="max-w-2xl font-display text-4xl font-light sm:text-6xl">Do primeiro contato ao seu pulso, em três passos</h2>
-        <ol className="mt-16 grid gap-12 md:grid-cols-3">
+        <h2 className="max-w-2xl font-display text-[2.1rem] font-light leading-tight sm:text-6xl">Do primeiro contato ao seu pulso, em três passos</h2>
+        <ol className="mt-10 grid gap-8 sm:mt-16 sm:gap-12 md:grid-cols-3">
           {steps.map(([title, text], idx) => (
             <li key={title} className="border-t border-black/20 pt-6">
               <span className="font-display text-6xl font-light text-gold-deep">{idx + 1}</span>
@@ -252,10 +260,10 @@ function HowToBuy() {
 
 function FinalCta() {
   return (
-    <section className="relative overflow-hidden py-28 sm:py-36">
+    <section className="relative overflow-hidden py-20 sm:py-36">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_70%_at_50%_100%,rgba(201,162,74,0.22),transparent_70%)]" />
       <div className="relative mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
-        <img src="/logo.jpg" alt="RN Luxury" className="h-32 w-32 rounded-full sm:h-40 sm:w-40" />
+        <img src="/logo.jpg" alt="RN Luxury" className="h-28 w-28 rounded-full sm:h-40 sm:w-40" />
         <h2 className="mt-10 font-display text-4xl font-light text-white sm:text-6xl">Procurando um modelo específico?</h2>
         <p className="mt-5 max-w-lg text-white/60">Diga a referência, a cor ou só a ideia. A gente encontra e te manda as opções.</p>
         <a href={waLink('Olá, RN Luxury! Estou procurando um modelo específico:')} target="_blank" rel="noreferrer" className="btn-gold mt-10 inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-lg font-medium">
@@ -268,7 +276,7 @@ function FinalCta() {
 
 function Footer() {
   return (
-    <footer className="border-t border-gold/15 py-10">
+    <footer className="border-t border-gold/15 pb-28 pt-10 sm:pb-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 text-xs text-white/40 md:flex-row md:items-center md:justify-between">
         <p>© {new Date().getFullYear()} RN Luxury. Relógios importados em Fortaleza, CE.</p>
         <p className="max-w-xl">
